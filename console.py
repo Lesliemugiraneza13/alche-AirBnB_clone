@@ -8,6 +8,12 @@ class HBNBCommand(cmd.Cmd):
 
     prompt = "(hbnb) "
 
+    def precmd(self, line):
+        """Normalize whitespace-only lines before command dispatch."""
+        if not line.strip():
+            return ""
+        return line
+
     def do_quit(self, arg):
         """Quit command to exit the program."""
         return True
